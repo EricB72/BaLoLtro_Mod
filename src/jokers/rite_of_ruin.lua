@@ -27,7 +27,7 @@ SMODS.Joker {
                 card.ability.extra.percentagePer,
                 card.ability.extra.ecrit_chance,
                 card.ability.extra.crit_mult,
-                string.format('%g', (tstmod_crit_percent(card) or 0)),
+                string.format('%g', (tstmod_ecrit_percent(card) or 0)),
                 den,
                 string.format('%.2f', (tstmod_stat_total('crit_mult', 175) / 100 or 0))
             }

@@ -11,13 +11,8 @@ SMODS.Joker {
     },
     config = {
         extra = {
-            percent = 5,
-            maxPercent = 30,
-            currentPercent = 0,
-            originalBlind = 0,
-            prevMult = 0,
-            currDecrease = 0,
-            totalMaxPerc = 30
+            percent = 5
+            
         }
     },
     rarity = 2,
@@ -25,42 +20,21 @@ SMODS.Joker {
     loc_vars = function(self, info_queue, card)
         return {
             vars = {
-                card.ability.extra.percent,
-                card.ability.extra.maxPercent,
-                card.ability.extra.currentPercent,
-                card.ability.extra.originalBlind,
-                card.ability.extra.prevMult,
-                card.ability.extra.currDecrease,
-                card.ability.extra.totalMaxPerc
+                card.ability.extra.percent
             }
         }
     end,
     calculate = function(self, card, context)
-        if context.setting_blind and not context.blueprint then
-            card.ability.extra.originalBlind = G.GAME.blind.chips
-        end
+        if context.tstmod_plus_mult then
+            local reduce = tstmod_reduce_max_blind(card.ability.extra.percent)
 
-        if context.setting_blind or context.before and not context.blueprint then
-            card.ability.extra.prevMult = SMODS.get_scoring_parameter('mult', flames)
-        end
-
-        if (context.individual or context.joker_main) and card.ability.extra.prevMult ~= SMODS.get_scoring_parameter('mult', flames) and card.ability.extra.currentPercent < card.ability.extra.maxPercent and (G.GAME.blind.chips / card.ability.extra.originalBlind) * 100 > 100 - card.ability.extra.totalMaxPerc and not context.end_of_round then
-            card.ability.extra.currentPercent = card.ability.extra.currentPercent + card.ability.extra.percent
-            card.ability.extra.currDecrease = card.ability.extra.originalBlind - card.ability.extra.originalBlind * (100 - card.ability.extra.currentPercent) / 100
-
-            card.ability.extra.prevMult = SMODS.get_scoring_parameter('mult', flames)
+            if (reduce <= 0) then return end
 
             return {
-                blindsize = -(card.ability.extra.originalBlind * card.ability.extra.percent / 100),
-                message_card = card
+                blindsize = -reduce
             }
         end
-        
-        if context.end_of_round and not context.blueprint then
-            card.ability.extra.currentPercent = 0
-            card.ability.extra.currDecrease = 0
-        end
-    end,
+    end,--[[
     add_to_deck = function(self, card, context)
         card.ability.extra.originalBlind = G.GAME.blind.chips
     end,
@@ -104,5 +78,5 @@ SMODS.Joker {
                 end
             end
         }
-    end
+    end]]
 }

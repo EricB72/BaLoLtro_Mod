@@ -2,11 +2,11 @@ SMODS.Joker {
     key = 'fulmination',
     atlas = 'legendary_league_items',
     pos = {
-        x = 0,
+        x = 2,
         y = 10
     },
     soul_pos = {
-        x = 1,
+        x = 3,
         y = 10
     },
     display_size = {

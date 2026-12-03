@@ -55,6 +55,29 @@ SMODS.Atlas {
     py = 95,
 }
 
+SMODS.Atlas {
+    key = 'tstmod_stakes',
+    path = 'tstmod_stakes.png',
+    px = 29,
+    py = 29,
+}
+
+SMODS.Atlas {
+    key = 'tstmod_stakes_stickers',
+    path = 'tstmod_stakes_stickers.png',
+    px = 71,
+    py = 95,
+}
+
+SMODS.Atlas {
+    key = 'tstmod_blinds',
+    path = 'tstmod_blinds.png',
+    atlas_table = 'ANIMATION_ATLAS',
+    px = 34,
+    py = 34, 
+    frames = 21
+}
+
 --File Loading
 local jokers_src = SMODS.NFS.getDirectoryItems(SMODS.current_mod.path .. "src/jokers")
 
@@ -72,6 +95,18 @@ local editions_src = SMODS.NFS.getDirectoryItems(SMODS.current_mod.path .. "src/
 
 for _, file in ipairs(editions_src) do
     assert(SMODS.load_file("src/editions/" .. file))()
+end
+
+local stakes_src = SMODS.NFS.getDirectoryItems(SMODS.current_mod.path .. "src/stakes")
+
+for _, file in ipairs(stakes_src) do
+    assert(SMODS.load_file("src/stakes/" .. file))()
+end
+
+local blinds_src = SMODS.NFS.getDirectoryItems(SMODS.current_mod.path .. "src/blinds")
+
+for _, file in ipairs(blinds_src) do
+    assert(SMODS.load_file("src/blinds/" .. file))()
 end
 
 -- Colours

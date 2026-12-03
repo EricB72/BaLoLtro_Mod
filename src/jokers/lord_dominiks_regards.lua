@@ -11,25 +11,17 @@ SMODS.Joker {
     },
     config = {
         extra = {
-
+            crit_missing = 2.5
         }
     },
     rarity = 2,
     cost = 5,
     loc_vars = function(self, info_queue, card)
-        local ante = G.GAME and G.GAME.round_resets and G.GAME.round_resets.ante or 1
-        local num, den = SMODS.get_probability_vars(
-            card, 0, 100, 'tstmod_crit')
+        info_queue[#info_queue + 1] = {set = 'Other', key = 'm_crit' }
+
         return { vars = { 
-            math.max(1, ante) ,
-            string.format('%g', (tstmod_crit_percent(card) or 0)),
-            den,
-            string.format('%.2f', (tstmod_stat_total('crit_mult', 175) / 100 or 0))
+            card.ability.extra.crit_missing
         } 
     }
-    end,
-    -- Multiplicador que aporta a los críticos (mínimo x1 para que Ante 0 no los anule)
-    crit_x = function(self, card)
-        return math.max(1, G.GAME.round_resets.ante)
-    end,
+    end
 }

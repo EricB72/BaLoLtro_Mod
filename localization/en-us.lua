@@ -193,17 +193,10 @@ return {
                 name = 'Axiom Arc',
                 text = {
                     {
-                        '{C:mult}+#1#{} Mult.',
-                    },
-                    {
-                        'Beating a blind with just {C:attention}#2#{}',
-                        'hands, grants {C:green}1/#4#{} luck until',
-                        'next beaten {C:attention}Boss Blind{}.',
-                        'Additionally, every {C:mult}discard{}',
-                        'left at the end of a round',
-                        'will increase luck: {C:green}1/#4#-#7#X{}.',
-                        'Up to {C:green}1/#8#{}.',
-                        '{C:inactive}(Luck: #3#/#6#)'
+                        'Beating a blind with just {C:attention}#3#{}',
+                        'hands, grants {C:green}1/#2#{} luck, equal',
+                        'to {C:green}1/Discards used{}.',
+                        '{C:inactive}(Currently #1#/#2#)'
                     }
                 }
             },
@@ -272,9 +265,6 @@ return {
                 name = 'Bloodthirster',
                 text = {
                     {
-                        '{C:mult}+#1#{} Mult.'
-                    },
-                    {
                         'Getting discards above',
                         'the number of discards',
                         'at the start of a round,',
@@ -291,14 +281,11 @@ return {
                 name = 'Chempunk Chainsword',
                 text = {
                     {
-                        '{C:mult}+#1#{} mult.'
-                    },
-                    {
                         'If {C:mult}Mult{} is scored,',
-                        '{X:purple,C:white}#2#%{} price reduction per',
+                        '{X:purple,C:white}#1#%{} price reduction per',
                         'activation on next shop.',
-                        'Up to {X:purple,C:white}#5#%{}.',
-                        '{C:inactive}(Price reduction: #6#%){}'
+                        'Up to {X:purple,C:white}#2#%{}.',
+                        '{C:inactive}(Currently #3#%){}'
                     }
                 }
             },
@@ -306,13 +293,10 @@ return {
                 name = 'Cosmic Drive',
                 text = {
                     {
-                        '{C:chips}+#2#{} Chips.'
-                    },
-                    {
                         'At the {C:attention}end of the round{},',
                         'grants a tag per {X:purple,C:white}#1#%{} blind',
                         'max score reduced.',
-                        '{C:inactive}(Reduction: #3#%){}',
+                        '{C:inactive}(Currently {X:purple,C:white}#5#%{}{C:inactive}){}',
                     }
                 }
             },
@@ -473,16 +457,10 @@ return {
                 name = 'Fiendhunter Bolts',
                 text = {
                     {
-                        '{C.green}#2#%{} {C:mult}Crit Chance{}.',
-                        '{C:inactive}(Crit Chance: #5#/#6# (#7#%), Crit DMG: #4#%)'
-                    },
-                    {
-                        'Playing your {C:attention}highest level',
-                        '{C:attention}hand{} grants a stack.',
-                        'Each stack grants {X:mult,C:white}X#9#{} Mult.',
-                        '{C:inactive}Resets if not playing your',
-                        '{C:inactive}highest level hand.',
-                        '{C:inactive}(Currently  {X:mult,C:white}X#10#{} {C:inactive}Mult){}'
+                        'This joker gains {X:mult,C:white}X#1#{} Mult',
+                        'per {C:attention}consecutive{} highest level',
+                        'hand played.',
+                        '{C:inactive}(Currently {X:mult,C:white}X#2#{} {C:inactive}Mult){}'
                     },
                     {
                         '{X:mult,C:white}XMult{} given by this joker',
@@ -676,14 +654,11 @@ return {
                 name = 'Knight\'s Vow',
                 text = {
                     {
-                        'Jokers to the {C:attention}right{} obtain',
-                        '{C:mult}eternal{}, the ones on the {C:attention}left',
-                        'get eternal removed.',
-                        '{C:inactive}Selling this joker keeps',
-                        '{C:inactive}things like they are.',
-                    },
-                    {
-                        '{C:attention}+1{} Joker Slot.'
+                        'Sell the joker to the left of this',
+                        'to transform the right one',
+                        'to a Rare or Legendary joker.',
+                        '{C:inactive}({C:green}#1#/#2#{}{C:inactive} of Legendary)',
+                        '{C:inactive}({C:green}#1#/#3#{}{C:inactive} of Negative)'
                     }
                 }
             },
@@ -732,10 +707,8 @@ return {
                 name = 'Lord Dominik\'s Regards',
                 text = {
                     {
-                        '{C:mult}Crits{} multiply their score',
-                        'by the ante your are in.',
-                        '{C:inactive}({}{C:green}#2# / #3#{}{C:inactive} chance){}',
-                        '{C:inactive}({}{X:mult,C:white}X#4#{}{C:inactive} damage){}'
+                        '{C:mult}Crits{} also give {X:purple,C:white}#1#%{} of missing score',
+                        'multiplied by {C:mult}crit damage{}.'
                     }
                 }
             },
@@ -1153,7 +1126,7 @@ return {
                 name = 'Sunfire Aegis',
                 text = {
                     {
-                        "Gives {C:white, X:purple}#1#%{} of required score",
+                        "Gives {X:purple,C:white}#1#%{} of required score",
                         "if played hand triggers the",
                         "{C:attention}Boss Blind{} ability",
                     }
@@ -1335,7 +1308,7 @@ return {
                     }
                 }
             },
-            --Legendary
+            -- Legendary
             j_tstmod_reapers_toll = {
                 name = 'Reaper\'s Toll',
                 text = {
@@ -1460,6 +1433,312 @@ return {
                     }
                 }
             },
+            j_tstmod_divine_sunderer = {
+                name = 'Divine Sunderer',
+                text = {
+                    {
+                        'NOPE!'
+                    }
+                }
+            },
+            j_tstmod_dragonheart = {
+                name = 'Dragonheart',
+                text = {
+                    {
+                        'NOPE!'
+                    }
+                }
+            },
+            j_tstmod_duskblade_of_draktharr = {
+                name = 'Duskblade of Draktharr',
+                text = {
+                    {
+                        'NOPE!'
+                    }
+                }
+            },
+            j_tstmod_eleisas_miracle = {
+                name = 'Eleisas Miracle',
+                text = {
+                    {
+                        'On blind start, for every {C:money}$#1#{} you have,',
+                        'gain {C:blue}+1 Hand{} then {C:red}+1 Discard{} (alternating)',
+                        'Max {C:blue}+#2#{} Hands and {C:red}+#2#{} Discards',
+                        '{C:inactive}(Currently {C:blue}+#3#{C:inactive} Hands, {C:red}+#4#{C:inactive} Discards)'
+                    }
+                }
+            },
+            j_tstmod_empyrean_promise = {
+                name = 'Empyrean Promise',
+                text = {
+                    {
+                        'NOPE!'
+                    }
+                }
+            },
+            j_tstmod_everfrost = {
+                name = 'Everfrost',
+                text = {
+                    {
+                        'Disables the next {C:attention}#1#{} boss blinds',
+                        'and gives their {C:attention}skip tag{}',
+                    },
+                    {
+                        '{C:chips}+#2#{} Chips against a',
+                        '{C:attention}disabled{} boss blind'
+                    }
+                }
+            },
+            j_tstmod_flesheater = {
+                name = 'Flesheater',
+                text = {
+                    {
+                        'NOPE!'
+                    }
+                }
+            },
+            j_tstmod_force_of_entropy = {
+                name = 'Force of entropy',
+                text = {
+                    {
+                        'NOPE!'
+                    }
+                }
+            },
+            j_tstmod_fulmination = {
+                name = 'Fulmination',
+                text = {
+                    {
+                        'NOPE!'
+                    }
+                }
+            },
+            j_tstmod_galeforce = {
+                name = 'Galeforce',
+                text = {
+                    {
+                        'Skipping a blind makes this joker {C:attention}Perishable{}',
+                        'Then gives {C:mult}+#1#{} Mult per hand, scaling up to',
+                        '{X:mult,C:white}x#2#{} with the {C:attention}blind score{} already done',
+                        '{C:inactive}(Currently {C:mult}+#3#{C:inactive} Mult)'
+                    }
+                }
+            },
+            j_tstmod_gamblers_blade = {
+                name = 'Gamblers Blade',
+                text = {
+                    {
+                        'Each time another joker {C:attention}activates{},',
+                        'stores {C:money}$#1#{} - {C:money}$#2#{} {C:inactive}(random)',
+                        '{C:attention}Skipping{} a blind loses {C:attention}#3#%{} of it',
+                        'Defeating a {C:attention}Boss Blind{} pays it all',
+                        '{C:inactive}(Stored: {C:money}$#4#{C:inactive})'
+                    }
+                }
+            },
+            j_tstmod_gargoyle_stoneplate = {
+                name = 'Gargoyle Stoneplate',
+                text = {
+                    {
+                        'NOPE!'
+                    }
+                }
+            },
+            j_tstmod_goredrinker = {
+                name = 'Goredrinker',
+                text = {
+                    {
+                        'NOPE!'
+                    }
+                }
+            },
+            j_tstmod_hamstringer = {
+                name = 'Hamstringer',
+                text = {
+                    {
+                        'NOPE!'
+                    }
+                }
+            },
+            j_tstmod_hemomancers_helm = {
+                name = 'Hemomancers Helm',
+                text = {
+                    {
+                        'NOPE!'
+                    }
+                }
+            },
+            j_tstmod_hexbolt_companion = {
+                name = 'Hexbolt Companion',
+                text = {
+                    {
+                        'NOPE!'
+                    }
+                }
+            },
+            j_tstmod_innervating_locket = {
+                name = 'Innervating Locket',
+                text = {
+                    {
+                        'NOPE!'
+                    }
+                }
+            },
+            j_tstmod_kinkou_jitte = {
+                name = 'Kinkou Jitte',
+                text = {
+                    {
+                        'NOPE!'
+                    }
+                }
+            },
+            j_tstmod_lightning_rod = {
+                name = 'Lightning Rod',
+                text = {
+                    {
+                        'NOPE!'
+                    }
+                }
+            },
+            j_tstmod_mirage_blade = {
+                name = 'Mirage Blade',
+                text = {
+                    {
+                        'NOPE!'
+                    }
+                }
+            },
+            j_tstmod_moonflair_spellblade = {
+                name = 'Moonflair Spellblade',
+                text = {
+                    {
+                        'NOPE!'
+                    }
+                }
+            },
+            j_tstmod_night_harvester = {
+                name = 'Night Harvester',
+                text = {
+                    {
+                        'NOPE!'
+                    }
+                }
+            },
+            j_tstmod_prowlers_claw = {
+                name = 'Prowlers Claw',
+                text = {
+                    {
+                        'NOPE!'
+                    }
+                }
+            },
+            j_tstmod_puppeteer = {
+                name = 'Puppeteer',
+                text = {
+                    {
+                        'NOPE!'
+                    }
+                }
+            },
+            j_tstmod_pyromancers_cloak = {
+                name = 'Pyromancers Cloak',
+                text = {
+                    {
+                        'NOPE!'
+                    }
+                }
+            },
+            j_tstmod_radiant_virtue = {
+                name = 'Radiant Virtue',
+                text = {
+                    {
+                        'NOPE!'
+                    }
+                }
+            },
+            j_tstmod_reality_fracture = {
+                name = 'Reality Fracture',
+                text = {
+                    {
+                        'NOPE!'
+                    }
+                }
+            },
+            j_tstmod_regicide = {
+                name = 'Regicide',
+                text = {
+                    {
+                        'NOPE!'
+                    }
+                }
+            },
+            j_tstmod_reverberation = {
+                name = 'Reverberation',
+                text = {
+                    {
+                        'NOPE!'
+                    }
+                }
+            },
+            j_tstmod_runecarver = {
+                name = 'Runecarver',
+                text = {
+                    {
+                        'NOPE!'
+                    }
+                }
+            },
+            j_tstmod_sanguine_gift = {
+                name = 'Sanguine Gift',
+                text = {
+                    {
+                        'NOPE!'
+                    }
+                }
+            },
+            j_tstmod_shield_of_molten_stone = {
+                name = 'Shield of Molten Stone',
+                text = {
+                    {
+                        'NOPE!'
+                    }
+                }
+            },
+            j_tstmod_sword_of_the_divine = {
+                name = 'Sword of the Divine',
+                text = {
+                    {
+                        'Crit damage is multiplied by a',
+                        'random number between {X:mult,C:white}x1{} and',
+                        '{C:attention}#1#%{} of your {C:attention}crit chance{}',
+                        '{C:inactive}(Currently up to {X:mult,C:white}x#2#{C:inactive})'
+                    }
+                }
+            },
+            j_tstmod_turbo_chemtank = {
+                name = 'Turbo Chemtank',
+                text = {
+                    {
+                        'NOPE!'
+                    }
+                }
+            },
+            j_tstmod_twilights_edge = {
+                name = 'Twilights Edge',
+                text = {
+                    {
+                        'NOPE!'
+                    }
+                }
+            },
+            j_tstmod_twin_mask = {
+                name = 'Twin Mask',
+                text = {
+                    {
+                        'NOPE!'
+                    }
+                }
+            }
         },
         Other = {
             m_spellblade = {
@@ -1517,7 +1796,33 @@ return {
                 }
             }
         },
+        Blind = {
+			bl_tstmod_thebot = {
+				name = "The Bot",
+				text = {
+					"All Common Jokers",
+					"are debuffed",
+				},
+			},
+        },
+        Stake = {
+			stake_tstmod_leagueStake1 = {
+				name = "League Stake",
+				colour = "Yellow", --this is used for auto-generated sticker localization
+				text = {
+					"All blinds after first ante",
+					"are a {C:attention}Boss blind",
+				},
+			},
+        },
     },
+    v_dictionary = {
+			tstmod_sticker_name = "#1# Sticker",
+			tstmod_sticker_desc = {
+				"Debuffs jokers in",
+				"{C:attention}odd{} slots"
+			},
+        },
     misc = {
         achievement_names = {
             hidden_achievement = "???",

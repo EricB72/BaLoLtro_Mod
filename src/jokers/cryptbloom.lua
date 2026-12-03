@@ -11,8 +11,8 @@ SMODS.Joker {
     },
     config = {
         extra = {
-            chips = 10,
-            chipGain = 10,
+            chips = 5,
+            chipGain = 5,
             dicardGain = 1,
             discards = 0
         }

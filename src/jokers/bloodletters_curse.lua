@@ -11,14 +11,10 @@ SMODS.Joker {
     },
     config = {
         extra = {
-            maxPercentage = 30,
             percentage = 0,
             scalar = 3.75,
-            lastNum = 0,
-            originalBlind = 0,
             prevCards = {0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0},
             amount = 1,
-            totalMaxPerc = 30
         }
     },
     rarity = 3,
@@ -26,22 +22,14 @@ SMODS.Joker {
     loc_vars = function(self, info_queue, card)
         return {
             vars = {
-                card.ability.extra.maxPercentage,
                 card.ability.extra.percentage,
                 card.ability.extra.scalar,
-                card.ability.extra.lastNum,
-                card.ability.extra.originalBlind,
                 card.ability.extra.prevCards,
-                card.ability.extra.amount,
-                card.ability.extra.totalMaxPerc
+                card.ability.extra.amount
             }
         }
     end,
     calculate = function(self, card, context)
-        if context.setting_blind then
-            card.ability.extra.originalBlind = G.GAME.blind.chips
-        end
-
         if context.individual and context.cardarea == G.play and not context.blueprint then
             if context.other_card.debuff then
                 return {
@@ -49,7 +37,7 @@ SMODS.Joker {
                     message = localize('k_debuffed'),
                     colour = G.C.RED
                 }
-            elseif (G.GAME.blind.chips / card.ability.extra.originalBlind <= 100 - card.ability.extra.totalMaxPerc) then
+            else
                 local new = true
 
                 for i = 1, #card.ability.extra.prevCards do
@@ -59,16 +47,16 @@ SMODS.Joker {
                     end
                 end
 
-                if card.ability.extra.percentage < card.ability.extra.maxPercentage and (G.GAME.blind.chips / card.ability.extra.originalBlind) * 100 > 100 - card.ability.extra.totalMaxPerc and new then
-                    card.ability.extra.lastNum = card.ability.extra.originalBlind - (card.ability.extra.originalBlind * (100 - card.ability.extra.percentage) / 100)
-                    
+                if new then
                     card.ability.extra.prevCards[card.ability.extra.amount] = context.other_card.base.id
                     card.ability.extra.amount = card.ability.extra.amount + 1
 
-                    card.ability.extra.percentage = card.ability.extra.percentage + card.ability.extra.scalar
+                    local reduce = tstmod_reduce_max_blind(card.ability.extra.scalar)
+
+                    if (reduce <= 0) then return end
 
                     return {
-                        blindsize = -(card.ability.extra.originalBlind * card.ability.extra.scalar / 100)
+                        blindsize = -reduce
                     }
                 end
             end
@@ -78,13 +66,9 @@ SMODS.Joker {
             card.ability.extra.prevCards = {0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0}
             card.ability.extra.amount = 1
             card.ability.extra.percentage = 0
-            card.ability.extra.lastNum = 0
         end
     end,
-    add_to_deck = function(self, card, context)
-        card.ability.extra.originalBlind = G.GAME.blind.chips
-    end,
-    joker_display_def = function(JokerDisplay)
+    --[[joker_display_def = function(JokerDisplay)
         ---@type JDJokerDefinition
         return {
             {
@@ -189,5 +173,5 @@ SMODS.Joker {
             end
         end
         }
-    end
+    end--]]
 }

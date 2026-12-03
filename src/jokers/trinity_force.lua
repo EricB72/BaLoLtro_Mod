@@ -55,7 +55,7 @@ SMODS.Joker {
     end
 }
 
-local function num(x) if to_number then return to_number(x) end return x end
+function num(x) if to_number then return to_number(x) end return x end
 
 function tstmod_stat_total(campo, base)
     local total = base
@@ -73,7 +73,15 @@ end
 function tstmod_crit_percent(objeto, campo)
     campo = campo or 'crit_chance'
     local total = tstmod_stat_total(campo, 0)
-    local id = (campo == 'crit_chance') and 'tstmod_crit' or 'tstmod_ecrit'
+    local id = (campo == 'crit_chance') and 'tstmod_crit'
+    local num, den = SMODS.get_probability_vars(objeto, total, 100, id)
+    return num / den * 100
+end
+
+function tstmod_ecrit_percent(objeto, campo)
+    campo = campo or 'ecrit_chance'
+    local total = tstmod_stat_total(campo, 0)
+    local id = (campo == 'ecrit_chance') and 'tstmod_ecrit'
     local num, den = SMODS.get_probability_vars(objeto, total, 100, id)
     return num / den * 100
 end
@@ -91,12 +99,12 @@ function tstmod_crit_x() --Multiply crit dmg
     return total
 end
 
-local function tirar(carta, campo, semilla)
+function tstmod_tirar(carta, campo, semilla)
     local prob = tstmod_stat_total(campo, 0)
     return prob > 0 and SMODS.pseudorandom_probability(carta, semilla, prob, 100, semilla)
 end
 
-local function crit_dmg()
+function crit_dmg()
     return tstmod_stat_total('crit_mult', 175) / 100 * tstmod_crit_x()
 end
 
@@ -117,6 +125,52 @@ local function efecto_mejora(carta, d)
     if v(a.p_dollars) ~= 0 then e.dollars = math.floor(v(a.p_dollars) * d + 0.5) end
 
     return next(e) and e or nil
+end
+
+--Score Missing...
+function score_missing()
+    local b = G.GAME and G.GAME.blind
+
+    if not (G.GAME.blind and G.GAME.blind.chips) then return 0 end
+    if not (b and b.chips) or num(b.chips) <= 0 then return 0 end
+
+    return math.max(0, num(G.GAME.blind.chips) - (num(G.GAME.chips)))
+end
+
+function percentage_score_missing()
+    local b = G.GAME and G.GAME.blind
+
+    if not (G.GAME.blind and G.GAME.blind.chips) then return 0 end
+    if not (b and b.chips) or num(b.chips) <= 0 then return 0 end
+
+    return math.max(0, ((num(G.GAME.blind.chips) - num(G.GAME.chips)) / num(G.GAME.blind.chips) * 100))
+end
+
+function percentage_score_done()
+    local b = G.GAME and G.GAME.blind
+
+    if not (G.GAME.blind and G.GAME.blind.chips) then return 0 end
+    if not (b and b.chips) or num(b.chips) <= 0 then return 0 end
+
+    return math.max(0, ((num(G.GAME.chips)) / num(G.GAME.blind.chips) * 100))
+end
+
+--Floor Decimal Formating
+local function floorDecimal(num, decimals)
+    local multi = 10 ^ (decimals or 0)
+    return math.floor(num * multi) / multi
+end
+
+-- Da el % del score faltante, según los jokers con crit_missing
+function crit_scores_missing(carta)
+    local percentage = tstmod_stat_total('crit_missing', 0)
+    if percentage <= 0 then return end
+    local score = floorDecimal(score_missing() * crit_dmg() * percentage / 100, 2)
+    if score > 0 then
+        SMODS.calculate_effect({
+            score = num(score)
+        }, carta)
+    end
 end
 
 --Gain Hand/Discard
@@ -157,6 +211,108 @@ function ease_dollars(mod, instant)
     return ease_dollars_ref(mod, instant)
 end
 
+--Blind Total Percentage
+local MAX_REDUCCION = 40
+
+local function sync_round()
+    if G.GAME.tstmod_round ~= G.GAME.round then
+        G.GAME.tstmod_round = G.GAME.round
+        G.GAME.tstmod_score_done = 0                       -- % done
+        G.GAME.tstmod_reduced = 0                       -- % ya quitado
+        G.GAME.tstmod_orig = num(G.GAME.blind.chips)     -- blind original de esta ronda
+    end
+end
+
+function tstmod_current_score_percentage()
+    sync_round()
+    
+    if G.GAME and G.GAME.blind and G.GAME.tstmod_round == G.GAME.round then
+        return math.max(0, num(G.GAME.chips - G.GAME.blind.chips / 100)) or 0
+    end
+    return 0
+end
+
+function tstmod_current_reduction()
+    if G.GAME and G.GAME.blind and G.GAME.tstmod_round == G.GAME.round then
+        return G.GAME.tstmod_reduced or 0
+    end
+    return 0
+end
+
+function tstmod_missing_reduction()
+    return MAX_REDUCCION - tstmod_current_reduction()
+end
+
+function tstmod_reduce_max_blind(pct)
+    local b = G.GAME and G.GAME.blind
+    if not (b and b.chips) or num(b.chips) <= 0 then return 0 end
+
+    sync_round()
+    local permitido = math.min(pct, tstmod_missing_reduction())
+    if permitido <= 0 then return 0 end
+
+    local quitar = floorDecimal((G.GAME.tstmod_orig * permitido / 100), 2)
+
+    G.GAME.tstmod_reduced = G.GAME.tstmod_reduced + permitido
+    return quitar
+end
+
+--Mult/Chips done...
+local TIPOS = {
+    chips   = { chips = true, h_chips = true, chip_mod = true },
+    mult    = { mult = true, h_mult = true, mult_mod = true },
+    x_chips = { x_chips = true, xchips = true, h_x_chips = true, Xchip_mod = true },
+    x_mult  = { x_mult = true, xmult = true, Xmult = true, h_x_mult = true, Xmult_mod = true },
+}
+local CONTEXTO = {
+    chips   = 'tstmod_plus_chips',
+    mult    = 'tstmod_plus_mult',
+    x_chips = 'tstmod_x_chips',
+    x_mult  = 'tstmod_x_mult',
+}
+
+local calc_individual_ref = SMODS.calculate_individual_effect
+local en_efecto = false   -- evita bucles si un joker responde con otro efecto
+
+function SMODS.calculate_individual_effect(effect, scored_card, key, amount, from_edition)
+    local ret = calc_individual_ref(effect, scored_card, key, amount, from_edition)
+
+    if ret and not en_efecto and type(amount) ~= 'table' then
+        for tipo, claves in pairs(TIPOS) do
+            if claves[key] then
+                en_efecto = true
+                SMODS.calculate_context({
+                    [CONTEXTO[tipo]] = true,
+                    cantidad   = num(amount),    -- cuánto se suma o por cuánto se multiplica
+                    fuente     = scored_card,    -- carta que da el efecto
+                    clave      = key,            -- clave original ('mult', 'x_mult', ...)
+                    de_edicion = from_edition,
+                })
+                en_efecto = false
+                break
+            end
+        end
+    end
+    return ret
+end
+
+local calc_effect_ref = SMODS.calculate_effect
+local en_activacion = false   -- avoids loops if something reacts with another effect
+
+function SMODS.calculate_effect(effect, scored_card, ...)
+    local r1, r2, r3 = calc_effect_ref(effect, scored_card, ...)
+
+    local from_edition = select(1, ...)
+    if not en_activacion and not from_edition
+       and scored_card and scored_card.ability and scored_card.ability.set == 'Joker'
+       and type(effect) == 'table' and next(effect) then
+        en_activacion = true
+        SMODS.calculate_context({ tstmod_joker_activado = true, joker = scored_card })
+        en_activacion = false
+    end
+    return r1, r2, r3
+end
+
 SMODS.current_mod.calculate = function(self, context)
     --Spellblade
     if context.before then
@@ -180,21 +336,25 @@ SMODS.current_mod.calculate = function(self, context)
         local d = crit_dmg()
 
         -- Crítico normal: Mult = chips de la carta × daño
-        if tirar(carta, 'crit_chance', 'tstmod_crit') then
+        if tstmod_tirar(carta, 'crit_chance', 'tstmod_crit') then
             local mult = carta:get_chip_bonus() * d
             if mult > 0 then
                 SMODS.calculate_effect(
                     { mult = mult, message = localize('b_crit'), colour = G.C.MULT }, carta)
             end
+            crit_scores_missing(carta)
+            SMODS.calculate_context({ tstmod_crit = true, carta = carta })
         end
 
         -- Crítico mejorado: lo que da la mejora, del mismo tipo, × daño
-        if tirar(carta, 'ecrit_chance', 'tstmod_ecrit') then
+        if tstmod_tirar(carta, 'ecrit_chance', 'tstmod_ecrit') then
             local ef = efecto_mejora(carta, d)
             if ef then
                 ef.message = localize('b_crit')
                 SMODS.calculate_effect(ef, carta)
+
             end
+            SMODS.calculate_context({ tstmod_ecrit = true, carta = carta })
         end
     end
 end
