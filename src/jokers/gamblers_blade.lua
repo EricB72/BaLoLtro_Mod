@@ -18,7 +18,8 @@ SMODS.Joker {
             guardado = 0,
             min = 1,
             max = 5,
-            perdida = 25
+            perdida = 25,
+            chance = 12
         }
     },
     rarity = 4,
@@ -26,12 +27,16 @@ SMODS.Joker {
     blueprint_compat = false,
     loc_vars = function(self, info_queue, card)
         local e = card.ability.extra
+        local num, den = SMODS.get_probability_vars(card, 1, card.ability.extra.chance, 'tstmod_gamblers_blade')
+        
         return { 
             vars = { 
                 e.min, 
                 e.max, 
                 e.perdida, 
-                e.guardado 
+                e.guardado,
+                num,
+                den
         } }
     end,
     calculate = function(self, card, context)
@@ -39,13 +44,15 @@ SMODS.Joker {
 
         -- Another joker activated: store money
         if context.tstmod_joker_activado and context.joker ~= card then
-            local savedMoney = pseudorandom('tstmod_banco', e.min, e.max)
-            e.guardado = e.guardado + savedMoney
-            return
-            {
-                message = tostring(savedMoney) .. "$",
-                message_colour = G.C.gold
-            }
+            if SMODS.pseudorandom_probability(card, 'tstmod_gamblers_blade', 1, e.chance, 'tstmod_gamblers_blade') then
+                local savedMoney = pseudorandom('tstmod_gamblers_blade', e.min, e.max)
+                e.guardado = e.guardado + savedMoney
+                return
+                {
+                    message = tostring(savedMoney) .. "$",
+                    message_colour = G.C.gold
+                }
+            end
         end
 
         -- Skipping a blind: lose a % of the stored money

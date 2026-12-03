@@ -1529,7 +1529,7 @@ return {
                 text = {
                     {
                         'Each time another joker {C:attention}activates{},',
-                        'stores {C:money}$#1#{} - {C:money}$#2#{} {C:inactive}(random)',
+                        '{C:green}#5#/#6#{} to store {C:money}$#1#{} - {C:money}$#2#{} {C:inactive}(random)',
                         '{C:attention}Skipping{} a blind loses {C:attention}#3#%{} of it',
                         'Defeating a {C:attention}Boss Blind{} pays it all',
                         '{C:inactive}(Stored: {C:money}$#4#{C:inactive})'
@@ -1556,7 +1556,9 @@ return {
                 name = 'Hamstringer',
                 text = {
                     {
-                        'NOPE!'
+                        'Each Crit grants a stack',
+                        'Each card held in hand gives',
+                        '#1# Mult x #2# (Crit dmg)'
                     }
                 }
             },
